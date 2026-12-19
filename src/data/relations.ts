@@ -1,5 +1,5 @@
-import { defineRelations } from "drizzle-orm";
 import * as schema from "#/data/schema";
+import { defineRelations } from "drizzle-orm";
 
 export const relations = defineRelations(schema, (r) => ({
   sessionRoutines: {

@@ -1,9 +1,9 @@
 import { PGlite } from "@electric-sql/pglite";
-import { relations } from "#/data/relations";
 import { drizzle } from "drizzle-orm/pglite";
+import { relations } from "#/data/relations";
 import { sessionRoutines, type RoutineStep } from "#/data/schema";
-import { runBrowserMigrations } from "#/data/migrate";
 import { count } from "drizzle-orm";
+import { runBrowserMigrations } from "#/data/migrate";
 
 const client = new PGlite("idb://pomodoro-db");
 export const db = drizzle({ client, relations });
@@ -34,16 +34,7 @@ export function initDb(): Promise<void> {
     initPromise = (async () => {
       await runBrowserMigrations(client);
 
-      const [{ value: routineCount }] = await db.select({ value: count() }).from(sessionRoutines);
-
-      if (routineCount === 0) {
-        await db.insert(sessionRoutines).values({
-          name: "20-8-2 Sit / Stand / Move",
-          steps: TWENTY_EIGHT_TWO_STEPS,
-          repeatIndefinitely: true,
-          autoAdvance: false,
-        });
-      }
+      await seedDefaultRoutineIfEmpty();
     })();
   }
 

@@ -44,14 +44,9 @@ export async function fetchSessionStats(range: StatsRange): Promise<CategoryStat
     move: 0,
   };
 
-  console.log("rows:", rows);
-  console.log("secondsByCategory:", secondsByCategory);
-
   for (const row of rows) {
     secondsByCategory[row.category] = Number(row.totalSeconds);
   }
-
-  console.log("secondsByCategory:", secondsByCategory);
 
   const focusMinutes = toMinutes(secondsByCategory.focus);
   const breakMinutes = toMinutes(secondsByCategory.break);
